@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MTU-SIMS Campus Roadmap Portfolio - Your complete guide to Mandalay Technological University">
+    <meta name="author" content="MTU-SIMS">
+    <title>MTU-SIMS Campus Roadmap Portfolio</title>
+    <link rel="icon" type="image/png" href="images/mtu-logo.png">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <img src="images/mtu-logo.png" alt="MTU logo" class="brand-logo">
+                <span>MTU-SIMS</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#campus-map" class="nav-link">Campus Map</a></li>
+                <li><a href="#departments" class="nav-link">Departments</a></li>
+                <li><a href="#dormitories" class="nav-link">Dormitories</a></li>
+                <li><a href="#library" class="nav-link">Library</a></li>
+                <li><a href="#registration" class="nav-link">Registration</a></li>
+                <li><a href="dashboard.html" class="nav-link dashboard-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn-login" onclick="openLoginModal()">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </div>
+            <button class="mobile-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-award"></i>
+                <span>Leading Technical University in Myanmar</span>
+            </div>
+            <h1 class="hero-title">Welcome to <span class="gradient-text">MTU-SIMS</span></h1>
+            <p class="hero-subtitle">Your Complete Campus Roadmap & Digital Portfolio System</p>
+            <p class="hero-description">Explore Mandalay Technological University's comprehensive student information management system, interactive campus maps, and academic resources.</p>
+            <div class="hero-cta">
+                <button class="btn btn-primary" onclick="scrollToSection('campus-map')">
+                    <i class="fas fa-map-marked-alt"></i> Explore Campus
+                </button>
+                <button class="btn btn-secondary" onclick="scrollToSection('registration')">
+                    <i class="fas fa-user-plus"></i> Register Now
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" data-stat="students">0</span>
+                    <span class="stat-label">Students</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-stat="programs">0</span>
+                    <span class="stat-label">Programs</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-stat="beds">0</span>
+                    <span class="stat-label">Dorm Beds</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-stat="departments">0</span>
+                    <span class="stat-label">Departments</span>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">About Us</span>
+                <h2 class="section-title">Excellence in Technical Education</h2>
+                <p class="section-subtitle">Mandalay Technological University has been shaping the future of engineering and technology in Myanmar since 1998</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Academic Excellence</h3>
+                    <p>Comprehensive programs in engineering, technology, and applied sciences with industry-recognized curricula.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>Research & Innovation</h3>
+                    <p>State-of-the-art laboratories and research centers driving technological advancement in Myanmar.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <h3>Industry Partnership</h3>
+                    <p>Strong collaborations with leading companies providing internships, training, and employment opportunities.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Global Recognition</h3>
+                    <p>International partnerships and exchange programs with universities across Asia and beyond.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Campus Map Section -->
+    <section id="campus-map" class="campus-map">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Interactive Map</span>
+                <h2 class="section-title">Explore Our Campus</h2>
+                <p class="section-subtitle">Click on any building to learn more about facilities and departments</p>
+            </div>
+            <div class="map-wrapper">
+                <div class="campus-map-container">
+                    <svg viewBox="0 0 900 650" xmlns="http://www.w3.org/2000/svg" class="campus-svg">
+                        <!-- Campus Ground -->
+                        <rect x="20" y="20" width="860" height="610" rx="10" fill="#f0f9f0" stroke="#4caf50" stroke-width="3"/>
+                        
+                        <!-- Roads -->
+                        <path d="M 450 20 L 450 630" stroke="#ddd" stroke-width="40" stroke-dasharray="10,5"/>
+                        <path d="M 20 325 L 880 325" stroke="#ddd" stroke-width="40" stroke-dasharray="10,5"/>
+                        
+                        <!-- Main Entrance -->
+                        <g class="map-entrance">
+                            <rect x="400" y="25" width="100" height="30" fill="#2c3e50" rx="5"/>
+                            <text x="450" y="45" text-anchor="middle" fill="white" font-size="12" font-weight="bold">MAIN GATE</text>
+                        </g>
+
+                        <!-- Administration Building -->
+                        <g class="building" data-building="admin" onclick="showBuildingInfo('admin')">
+                            <rect x="380" y="80" width="140" height="100" rx="8" fill="#3498db" stroke="#2980b9" stroke-width="2" class="building-rect"/>
+                            <text x="450" y="130" text-anchor="middle" fill="white" font-size="13" font-weight="600">Administration</text>
+                            <text x="450" y="148" text-anchor="middle" fill="white" font-size="10" opacity="0.9">Block</text>
+                        </g>
+
+                        <!-- Library -->
+                        <g class="building" data-building="library" onclick="showBuildingInfo('library')">
+                            <rect x="200" y="200" width="160" height="120" rx="8" fill="#e74c3c" stroke="#c0392b" stroke-width="2" class="building-rect"/>
+                            <text x="280" y="260" text-anchor="middle" fill="white" font-size="14" font-weight="600">Library</text>
+                            <text x="280" y="278" text-anchor="middle" fill="white" font-size="10" opacity="0.9">50,000+ Books</text>
+                        </g>
+
+                        <!-- Engineering Block -->
+                        <g class="building" data-building="engineering" onclick="showBuildingInfo('engineering')">
+                            <rect x="540" y="200" width="180" height="120" rx="8" fill="#9b59b6" stroke="#8e44ad" stroke-width="2" class="building-rect"/>
+                            <text x="630" y="255" text-anchor="middle" fill="white" font-size="14" font-weight="600">Engineering</text>
+                            <text x="630" y="273" text-anchor="middle" fill="white" font-size="10" opacity="0.9">All Branches</text>
+                        </g>
+
+                        <!-- Science Block -->
+                        <g class="building" data-building="science" onclick="showBuildingInfo('science')">
+                            <rect x="200" y="400" width="160" height="120" rx="8" fill="#27ae60" stroke="#229954" stroke-width="2" class="building-rect"/>
+                            <text x="280" y="455" text-anchor="middle" fill="white" font-size="14" font-weight="600">Science & Tech</text>
+                            <text x="280" y="473" text-anchor="middle" fill="white" font-size="10" opacity="0.9">Research Labs</text>
+                        </g>
+
+                        <!-- Business Block -->
+                        <g class="building" data-building="business" onclick="showBuildingInfo('business')">
+                            <rect x="540" y="400" width="180" height="120" rx="8" fill="#f39c12" stroke="#e67e22" stroke-width="2" class="building-rect"/>
+                            <text x="630" y="455" text-anchor="middle" fill="white" font-size="14" font-weight="600">Business</text>
+                            <text x="630" y="473" text-anchor="middle" fill="white" font-size="10" opacity="0.9">Management</text>
+                        </g>
+
+                        <!-- Dormitory A (Male) -->
+                        <g class="building" data-building="dorm-a" onclick="showBuildingInfo('dorm-a')">
+                            <rect x="50" y="200" width="100" height="80" rx="8" fill="#34495e" stroke="#2c3e50" stroke-width="2" class="building-rect"/>
+                            <text x="100" y="240" text-anchor="middle" fill="white" font-size="11" font-weight="600">Dorm A</text>
+                            <text x="100" y="255" text-anchor="middle" fill="white" font-size="9" opacity="0.9">Male</text>
+                        </g>
+
+                        <!-- Dormitory B (Female) -->
+                        <g class="building" data-building="dorm-b" onclick="showBuildingInfo('dorm-b')">
+                            <rect x="50" y="320" width="100" height="80" rx="8" fill="#34495e" stroke="#2c3e50" stroke-width="2" class="building-rect"/>
+                            <text x="100" y="360" text-anchor="middle" fill="white" font-size="11" font-weight="600">Dorm B</text>
+                            <text x="100" y="375" text-anchor="middle" fill="white" font-size="9" opacity="0.9">Female</text>
+                        </g>
+
+                        <!-- Sports Complex -->
+                        <g class="building" data-building="sports" onclick="showBuildingInfo('sports')">
+                            <rect x="750" y="80" width="110" height="100" rx="8" fill="#e67e22" stroke="#d35400" stroke-width="2" class="building-rect"/>
+                            <text x="805" y="130" text-anchor="middle" fill="white" font-size="13" font-weight="600">Sports</text>
+                            <text x="805" y="148" text-anchor="middle" fill="white" font-size="9" opacity="0.9">Complex</text>
+                        </g>
+
+                        <!-- Health Center -->
+                        <g class="building" data-building="health" onclick="showBuildingInfo('health')">
+                            <rect x="750" y="220" width="110" height="80" rx="8" fill="#1abc9c" stroke="#16a085" stroke-width="2" class="building-rect"/>
+                            <text x="805" y="260" text-anchor="middle" fill="white" font-size="12" font-weight="600">Health</text>
+                            <text x="805" y="275" text-anchor="middle" fill="white" font-size="9" opacity="0.9">Center</text>
+                        </g>
+
+                        <!-- Cafeteria -->
+                        <g class="building" data-building="cafeteria" onclick="showBuildingInfo('cafeteria')">
+                            <rect x="750" y="340" width="110" height="80" rx="8" fill="#95a5a6" stroke="#7f8c8d" stroke-width="2" class="building-rect"/>
+                            <text x="805" y="380" text-anchor="middle" fill="white" font-size="12" font-weight="600">Cafeteria</text>
+                            <text x="805" y="395" text-anchor="middle" fill="white" font-size="9" opacity="0.9">& Cafe</text>
+                        </g>
+
+                        <!-- Workshop -->
+                        <g class="building" data-building="workshop" onclick="showBuildingInfo('workshop')">
+                            <rect x="380" y="560" width="140" height="60" rx="8" fill="#8e44ad" stroke="#7d3c98" stroke-width="2" class="building-rect"/>
+                            <text x="450" y="595" text-anchor="middle" fill="white" font-size="12" font-weight="600">Workshops</text>
+                        </g>
+
+                        <!-- Legend -->
+                        <g transform="translate(30, 580)">
+                            <rect x="0" y="0" width="200" height="40" rx="5" fill="white" stroke="#ddd" stroke-width="1"/>
+                            <text x="10" y="15" font-size="10" fill="#666" font-weight="600">Click buildings for details</text>
+                            <text x="10" y="30" font-size="9" fill="#999">Hover to highlight</text>
+                        </g>
+                    </svg>
+                </div>
+                
+                <!-- Building Info Panel -->
+                <div id="building-info-panel" class="building-info-panel">
+                    <div class="info-panel-header">
+                        <h3 id="building-name">Select a Building</h3>
+                        <button class="close-panel" onclick="closeBuildingInfo()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="info-panel-content">
+                        <p id="building-description">Click on any building on the map to view detailed information about facilities, departments, and services available.</p>
+                        <div id="building-details" class="building-details hidden">
+                            <div class="detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span id="building-hours">Operating Hours: 8:00 AM - 8:00 PM</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-phone"></i>
+                                <span id="building-contact">Contact: Available on selection</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span id="building-location">Location: Campus Center</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Links -->
+            <div class="map-quick-links">
+                <button class="quick-link" onclick="showBuildingInfo('library')">
+                    <i class="fas fa-book"></i> Library
+                </button>
+                <button class="quick-link" onclick="showBuildingInfo('engineering')">
+                    <i class="fas fa-cogs"></i> Engineering
+                </button>
+                <button class="quick-link" onclick="showBuildingInfo('dorm-a')">
+                    <i class="fas fa-bed"></i> Dormitories
+                </button>
+                <button class="quick-link" onclick="showBuildingInfo('sports')">
+                    <i class="fas fa-running"></i> Sports
+                </button>
+                <button class="quick-link" onclick="showBuildingInfo('admin')">
+                    <i class="fas fa-building"></i> Admin
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Departments Section -->
+    <section id="departments" class="departments">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Academic Programs</span>
+                <h2 class="section-title">Our Departments</h2>
+                <p class="section-subtitle">Four departments in the College of Computing and Informatics, alongside our engineering, science and management schools</p>
+            </div>
+            <div class="dept-grid">
+                <div class="dept-card">
+                    <div class="dept-icon" style="background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <span class="dept-college">College of Computing and Informatics</span>
+                    <h3>Software Engineering</h3>
+                    <p>Design, build and maintain reliable software products, from mobile apps to large-scale platforms.</p>
+                    <ul class="dept-features">
+                        <li><i class="fas fa-check"></i> Software Architecture</li>
+                        <li><i class="fas fa-check"></i> DevOps &amp; Cloud</li>
+                        <li><i class="fas fa-check"></i> Mobile &amp; Web Apps</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="scrollToSection('registration')">Apply Now</button>
+                </div>
+
+                <div class="dept-card">
+                    <div class="dept-icon" style="background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <span class="dept-college">College of Computing and Informatics</span>
+                    <h3>Computer Science</h3>
+                    <p>Algorithms, artificial intelligence and the theory that underpins modern computing.</p>
+                    <ul class="dept-features">
+                        <li><i class="fas fa-check"></i> AI &amp; Machine Learning</li>
+                        <li><i class="fas fa-check"></i> Algorithms &amp; Data Structures</li>
+                        <li><i class="fas fa-check"></i> Cybersecurity</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="scrollToSection('registration')">Apply Now</button>
+                </div>
+
+                <div class="dept-card">
+                    <div class="dept-icon" style="background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <span class="dept-college">College of Computing and Informatics</span>
+                    <h3>Information Technology</h3>
+                    <p>Networks, systems administration and the infrastructure that keeps organisations running.</p>
+                    <ul class="dept-features">
+                        <li><i class="fas fa-check"></i> Networks &amp; Systems</li>
+                        <li><i class="fas fa-check"></i> Database Administration</li>
+                        <li><i class="fas fa-check"></i> IT Support &amp; Security</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="scrollToSection('registration')">Apply Now</button>
+                </div>
+
+                <div class="dept-card">
+                    <div class="dept-icon" style="background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <span class="dept-college">College of Computing and Informatics</span>
+                    <h3>Information Systems</h3>
+                    <p>Business analysis, data management and enterprise systems that connect people and processes.</p>
+                    <ul class="dept-features">
+                        <li><i class="fas fa-check"></i> Business Analysis</li>
+                        <li><i class="fas fa-check"></i> Enterprise Systems</li>
+                        <li><i class="fas fa-check"></i> Data &amp; Analytics</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="scrollToSection('registration')">Apply Now</button>
+                </div>
+
+                <div class="dept-card">
+                    <div class="dept-icon" style="background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Computer Engineering</h3>
+                    <p>Software engineering, AI, cybersecurity, and data science programs with cutting-edge labs.</p>
+                    <ul class="dept-features">
+                        <li><i class="fas fa-check"></i> AI & Machine Learning</li>
+                        <li><i class="fas fa-check"></i> Cybersecurity</li>
+                        <li><i class="fas fa-check"></i> Software Development</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="scrollToSection('registration')">Apply Now</button>
+                </div>
+                
+                <div class="dept-card">
+                    <div class="dept-icon" style="background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Electrical Engineering</h3>
+                    <p>Power systems, electronics, telecommunications, and renewable energy specialization.</p>
+                    <ul class="dept-features">
+                        <li><i class="fas fa-check"></i> Power Engineering</li>
+                        <li><i class="fas fa-check"></i> Electronics</li>
+                        <li><i class="fas fa-check"></i> Telecommunications</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="scrollToSection('registration')">Apply Now</button>
+                </div>
+                
+                <div class="dept-card">
+                    <div class="dept-icon" style="background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%);">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Civil Engineering</h3>
+                    <p>Structural engineering, construction management, and infrastructure development.</p>
+                    <ul class="dept-features">
+                        <li><i class="fas fa-check"></i> Structural Design</li>
+                        <li><i class="fas fa-check"></i> Construction Mgmt</li>
+                        <li><i class="fas fa-check"></i> Transportation</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="scrollToSection('registration')">Apply Now</button>
+                </div>
+                
+                <div class="dept-card">
+                    <div class="dept-icon" style="background: linear-gradient(135deg, #10b981 0%, #34d399 100%);">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <h3>Mechanical Engineering</h3>
+                    <p>Thermal systems, manufacturing, automotive, and robotics engineering programs.</p>
+                    <ul class="dept-features">
+                        <li><i class="fas fa-check"></i> Thermal Engineering</li>
+                        <li><i class="fas fa-check"></i> Manufacturing</li>
+                        <li><i class="fas fa-check"></i> Automotive</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="scrollToSection('registration')">Apply Now</button>
+                </div>
+                
+                <div class="dept-card">
+                    <div class="dept-icon" style="background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>Chemical Engineering</h3>
+                    <p>Process engineering, petrochemicals, biotechnology, and environmental engineering.</p>
+                    <ul class="dept-features">
+                        <li><i class="fas fa-check"></i> Process Design</li>
+                        <li><i class="fas fa-check"></i> Petrochemicals</li>
+                        <li><i class="fas fa-check"></i> Biotechnology</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="scrollToSection('registration')">Apply Now</button>
+                </div>
+                
+                <div class="dept-card">
+                    <div class="dept-icon" style="background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Business Management</h3>
+                    <p>Business administration, finance, marketing, and entrepreneurship programs.</p>
+                    <ul class="dept-features">
+                        <li><i class="fas fa-check"></i> Business Admin</li>
+                        <li><i class="fas fa-check"></i> Finance & Accounting</li>
+                        <li><i class="fas fa-check"></i> Entrepreneurship</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="scrollToSection('registration')">Apply Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dormitories Section -->
+    <section id="dormitories" class="dormitories">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Student Housing</span>
+                <h2 class="section-title">Campus Residences</h2>
+                <p class="section-subtitle">Safe, comfortable, and convenient accommodation for our students</p>
+            </div>
+            <div class="dorm-grid">
+                <div class="dorm-card featured">
+                    <div class="dorm-image">
+                        <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=600" alt="Dormitory A">
+                        <div class="dorm-badge">Male Residence</div>
+                    </div>
+                    <div class="dorm-content">
+                        <h3>Dormitory A</h3>
+                        <p class="dorm-subtitle">Modern male student residence with premium facilities</p>
+                        <div class="dorm-stats">
+                            <div class="dorm-stat">
+                                <i class="fas fa-users"></i>
+                                <span>200 Students</span>
+                            </div>
+                            <div class="dorm-stat">
+                                <i class="fas fa-bed"></i>
+                                <span>Double Rooms</span>
+                            </div>
+                            <div class="dorm-stat">
+                                <i class="fas fa-wifi"></i>
+                                <span>High-Speed WiFi</span>
+                            </div>
+                        </div>
+                        <ul class="dorm-features">
+                            <li><i class="fas fa-check-circle"></i> 24/7 Security & CCTV</li>
+                            <li><i class="fas fa-check-circle"></i> Study Rooms & Library</li>
+                            <li><i class="fas fa-check-circle"></i> Gym & Fitness Center</li>
+                            <li><i class="fas fa-check-circle"></i> Laundry Facilities</li>
+                            <li><i class="fas fa-check-circle"></i> Common Room with TV</li>
+                        </ul>
+                        <div class="dorm-footer">
+                            <div class="dorm-price">
+                                <span class="price">120,000 MMK</span>
+                                <span class="period">/ semester</span>
+                            </div>
+                            <button class="btn btn-primary" onclick="scrollToSection('registration')">Apply</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dorm-card">
+                    <div class="dorm-image">
+                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600" alt="Dormitory B">
+                        <div class="dorm-badge female">Female Residence</div>
+                    </div>
+                    <div class="dorm-content">
+                        <h3>Dormitory B</h3>
+                        <p class="dorm-subtitle">Secure and comfortable female student residence</p>
+                        <div class="dorm-stats">
+                            <div class="dorm-stat">
+                                <i class="fas fa-users"></i>
+                                <span>180 Students</span>
+                            </div>
+                            <div class="dorm-stat">
+                                <i class="fas fa-bed"></i>
+                                <span>Double Rooms</span>
+                            </div>
+                            <div class="dorm-stat">
+                                <i class="fas fa-wifi"></i>
+                                <span>High-Speed WiFi</span>
+                            </div>
+                        </div>
+                        <ul class="dorm-features">
+                            <li><i class="fas fa-check-circle"></i> 24/7 Female Security</li>
+                            <li><i class="fas fa-check-circle"></i> Study & Reading Rooms</li>
+                            <li><i class="fas fa-check-circle"></i> Yoga & Fitness Studio</li>
+                            <li><i class="fas fa-check-circle"></i> Laundry & Kitchenette</li>
+                            <li><i class="fas fa-check-circle"></i> Beauty Salon</li>
+                        </ul>
+                        <div class="dorm-footer">
+                            <div class="dorm-price">
+                                <span class="price">120,000 MMK</span>
+                                <span class="period">/ semester</span>
+                            </div>
+                            <button class="btn btn-primary" onclick="scrollToSection('registration')">Apply</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Library Section -->
+    <section id="library" class="library">
+        <div class="container">
+            <div class="library-wrapper">
+                <div class="library-content">
+                    <div class="section-header left">
+                        <span class="section-tag">Knowledge Hub</span>
+                        <h2 class="section-title">Central Library</h2>
+                        <p class="section-subtitle">Your gateway to knowledge with 50,000+ books, digital resources, and 24/7 study spaces</p>
+                    </div>
+                    <div class="library-stats-grid">
+                        <div class="lib-stat">
+                            <span class="lib-number">50,000+</span>
+                            <span class="lib-label">Physical Books</span>
+                        </div>
+                        <div class="lib-stat">
+                            <span class="lib-number">10,000+</span>
+                            <span class="lib-label">E-Books & Journals</span>
+                        </div>
+                        <div class="lib-stat">
+                            <span class="lib-number">500+</span>
+                            <span class="lib-label">Study Seats</span>
+                        </div>
+                        <div class="lib-stat">
+                            <span class="lib-number">24/7</span>
+                            <span class="lib-label">Digital Access</span>
+                        </div>
+                    </div>
+                    <ul class="library-features">
+                        <li>
+                            <i class="fas fa-book-reader"></i>
+                            <div>
+                                <strong>Extensive Collection</strong>
+                                <span>Engineering, science, technology, and management resources</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-desktop"></i>
+                            <div>
+                                <strong>Computer Labs</strong>
+                                <span>100+ computers with internet and specialized software</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-wifi"></i>
+                            <div>
+                                <strong>Digital Resources</strong>
+                                <span>Online databases, e-journals, and research platforms</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <strong>Group Study Rooms</strong>
+                                <span>Collaborative spaces for team projects and discussions</span>
+                            </div>
+                        </li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="showLibraryHours()">
+                        <i class="fas fa-clock"></i> View Hours
+                    </button>
+                </div>
+                <div class="library-image">
+                    <img src="https://images.unsplash.com/photo-1568667256549-094345857637?w=800" alt="Library Interior">
+                    <div class="library-float-card">
+                        <i class="fas fa-star"></i>
+                        <span>Rated #1 University Library in Myanmar</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="registration" class="registration">
+        <div class="container">
+            <div class="registration-wrapper">
+                <div class="registration-content">
+                    <div class="section-header left light">
+                        <span class="section-tag">Join Us</span>
+                        <h2 class="section-title">Student Registration</h2>
+                        <p class="section-subtitle">Begin your journey at MTU-SIMS. Register now for admissions, courses, and campus services.</p>
+                    </div>
+                    <div class="registration-benefits">
+                        <div class="benefit-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Online application submission</span>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Real-time application tracking</span>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Digital document upload</span>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Instant confirmation</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="registration-form-container">
+                    <form id="student-registration-form" class="registration-form" novalidate>
+                        <h3>Register Now</h3>
+                        <div id="reg-alert" class="form-alert" hidden></div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="reg-firstname">First Name</label>
+                                <input type="text" id="reg-firstname" name="first_name" required placeholder="Enter first name" autocomplete="given-name">
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-lastname">Last Name</label>
+                                <input type="text" id="reg-lastname" name="last_name" required placeholder="Enter last name" autocomplete="family-name">
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="reg-email">Email Address</label>
+                                <input type="email" id="reg-email" name="email" required placeholder="your.email@example.com" autocomplete="email">
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-phone">Phone Number</label>
+                                <input type="tel" id="reg-phone" name="phone" required placeholder="09xxxxxxxxx" autocomplete="tel">
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="reg-dob">Date of Birth</label>
+                                <input type="date" id="reg-dob" name="date_of_birth" required max="2012-12-31">
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-gender">Gender</label>
+                                <select id="reg-gender" name="gender" required>
+                                    <option value="">Select gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="reg-department">Department</label>
+                                <select id="reg-department" name="department" required>
+                                    <option value="">Select department</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-program">Program</label>
+                                <select id="reg-program" name="program" required disabled>
+                                    <option value="">Select department first</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="reg-level">Level</label>
+                                <select id="reg-level" name="level" required>
+                                    <option value="undergraduate">Undergraduate</option>
+                                    <option value="graduate">Graduate</option>
+                                    <option value="postgraduate">Postgraduate</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-semester">Semester</label>
+                                <select id="reg-semester" name="semester" required>
+                                    <option value="1">Semester 1</option>
+                                    <option value="2">Semester 2</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-address">Home Address <span class="optional">(optional)</span></label>
+                            <input type="text" id="reg-address" name="address" placeholder="Township, City">
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-emergency">Emergency Contact <span class="optional">(optional)</span></label>
+                            <input type="text" id="reg-emergency" name="emergency_contact" placeholder="Name and phone number">
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-password">Create Password</label>
+                            <input type="password" id="reg-password" name="password" required minlength="8" placeholder="Min 8 characters" autocomplete="new-password">
+                        </div>
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="reg-accommodation" name="need_accommodation">
+                            <label for="reg-accommodation">I need on-campus accommodation</label>
+                        </div>
+                        <div class="form-group" id="reg-dorm-group" hidden>
+                            <label for="reg-dormitory">Preferred Dormitory</label>
+                            <select id="reg-dormitory" name="dormitory">
+                                <option value="">Assign me automatically</option>
+                            </select>
+                            <small class="form-hint">Rooms are allocated first-come, first-served.</small>
+                        </div>
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="reg-terms" name="terms" required>
+                            <label for="reg-terms">I agree to the <a href="#">Terms &amp; Conditions</a></label>
+                        </div>
+                        <button type="submit" class="btn btn-submit" id="reg-submit">
+                            <i class="fas fa-user-plus"></i> Create Account
+                        </button>
+                        <p class="form-login-link">Already have an account? <a href="#" onclick="openLoginModal(); return false;">Login here</a></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Get in Touch</span>
+                <h2 class="section-title">Contact Us</h2>
+                <p class="section-subtitle">Have questions? We're here to help you</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h4>Address</h4>
+                        <p>Patheingyi Township<br>Mandalay, Myanmar</p>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fas fa-phone"></i>
+                        <h4>Phone</h4>
+                        <p>+95 2-xxx-xxx<br>+95 9-xxx-xxx-xxx</p>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fas fa-envelope"></i>
+                        <h4>Email</h4>
+                        <p>info@mtu-sims.edu.mm<br>admissions@mtu-sims.edu.mm</p>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fas fa-clock"></i>
+                        <h4>Office Hours</h4>
+                        <p>Mon - Fri: 9:00 AM - 5:00 PM<br>Sat: 9:00 AM - 12:00 PM</p>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper">
+                    <form id="contact-form" class="contact-form">
+                        <div class="form-group">
+                            <label for="contact-name">Your Name</label>
+                            <input type="text" id="contact-name" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">Your Email</label>
+                            <input type="email" id="contact-email" required placeholder="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-subject">Subject</label>
+                            <select id="contact-subject" required>
+                                <option value="">Select a subject</option>
+                                <option value="admission">Admission Inquiry</option>
+                                <option value="academic">Academic Question</option>
+                                <option value="technical">Technical Support</option>
+                                <option value="general">General Inquiry</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message">Message</label>
+                            <textarea id="contact-message" rows="5" required placeholder="How can we help you?"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="images/mtu-logo.png" alt="MTU logo">
+                        <span>MTU-SIMS</span>
+                    </div>
+                    <p>Mandalay Technological University's Student Information Management System - Empowering education through technology.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#departments">Departments</a></li>
+                        <li><a href="#campus-map">Campus Map</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#library">Library</a></li>
+                        <li><a href="#dormitories">Housing</a></li>
+                        <li><a href="#registration">Registration</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#">Help Center</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Accessibility</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MTU-SIMS. All rights reserved.</p>
+                <p class="footer-credit">Designed with <i class="fas fa-heart"></i> for MTU Students</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-overlay" onclick="closeLoginModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeLoginModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <img src="images/mtu-logo.png" alt="MTU logo" class="modal-logo">
+                <h3>Welcome Back</h3>
+                <p>Login to access your student dashboard</p>
+            </div>
+            <form id="login-form" class="modal-form" novalidate>
+                <div id="login-alert" class="form-alert" hidden></div>
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" required placeholder="your.email@example.com" autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required placeholder="Enter your password" autocomplete="current-password">
+                </div>
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="remember-me">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-password">Forgot password?</a>
+                </div>
+                <button type="submit" class="btn btn-submit" id="login-submit">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+            <p class="modal-footer">Don't have an account? <a href="#registration" onclick="closeLoginModal(); scrollToSection('registration')">Register now</a></p>
+        </div>
+    </div>
+
+    <!-- Library Hours Modal -->
+    <div id="library-hours-modal" class="modal">
+        <div class="modal-overlay" onclick="closeLibraryHours()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeLibraryHours()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <i class="fas fa-clock"></i>
+                <h3>Library Hours</h3>
+            </div>
+            <div class="hours-list">
+                <div class="hours-item">
+                    <span class="day">Monday - Friday</span>
+                    <span class="time">8:00 AM - 10:00 PM</span>
+                </div>
+                <div class="hours-item">
+                    <span class="day">Saturday</span>
+                    <span class="time">9:00 AM - 6:00 PM</span>
+                </div>
+                <div class="hours-item">
+                    <span class="day">Sunday</span>
+                    <span class="time">12:00 PM - 6:00 PM</span>
+                </div>
+                <div class="hours-item special">
+                    <span class="day">Exam Periods</span>
+                    <span class="time">24/7 Access</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

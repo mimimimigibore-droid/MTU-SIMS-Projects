@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTU-SIMS Dashboard</title>
+    <link rel="icon" type="image/png" href="images/mtu-logo.png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <img src="images/mtu-logo.png" alt="MTU logo" class="sidebar-logo">
+                <h1>MTU-SIMS</h1>
+            </div>
+            <p class="user-role" id="sidebarRole">Dashboard</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="active">
+                    <a href="#overview" onclick="showSection('overview'); return false;">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Overview</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#profile" onclick="showSection('profile'); return false;">
+                        <i class="fas fa-user"></i>
+                        <span>My Profile</span>
+                    </a>
+                </li>
+                <li class="student-only">
+                    <a href="#registrations" onclick="showSection('registrations'); return false;">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Registrations</span>
+                    </a>
+                </li>
+                <li class="student-only">
+                    <a href="#bookings" onclick="showSection('bookings'); return false;">
+                        <i class="fas fa-bed"></i>
+                        <span>Room Bookings</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#library" onclick="showSection('library'); return false;">
+                        <i class="fas fa-book-open"></i>
+                        <span>Library</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#notifications" onclick="showSection('notifications'); return false;">
+                        <i class="fas fa-bell"></i>
+                        <span>Notifications</span>
+                        <span class="badge" id="notificationCount">0</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#settings" onclick="showSection('settings'); return false;">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+                <li class="admin-only" hidden>
+                    <a href="#admin" onclick="showSection('admin'); return false;">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Admin Console</span>
+                    </a>
+                </li>
+                <li class="logout-item">
+                    <a href="#" onclick="logout(); return false;">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="dashboard-header">
+            <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="header-search">
+                <i class="fas fa-search"></i>
+                <input type="search" id="globalSearch" placeholder="Search students, rooms, references…" autocomplete="off">
+            </div>
+
+            <div class="header-actions">
+                <button class="notification-btn" onclick="toggleNotifications()" aria-label="Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge" id="headerNotificationBadge">0</span>
+                </button>
+
+                <div class="user-menu" onclick="toggleUserMenu()">
+                    <div class="user-avatar" id="headerAvatar">--</div>
+                    <span class="user-name" id="dashboardUserName">Loading…</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+
+            <div id="notificationDropdown" class="notification-dropdown hidden">
+                <div class="dropdown-header">
+                    <h4>Notifications</h4>
+                    <button class="mark-read-btn" onclick="markAllNotificationsRead()">Mark all read</button>
+                </div>
+                <div class="dropdown-list" id="notificationDropdownList"></div>
+                <div class="dropdown-footer">
+                    <a href="#notifications" onclick="showSection('notifications'); return false;">View all</a>
+                </div>
+            </div>
+
+            <div id="userDropdown" class="user-dropdown hidden">
+                <div class="user-dropdown-header">
+                    <div class="user-avatar" id="dropdownAvatar">--</div>
+                    <div>
+                        <h4 id="dropdownUserName">Loading…</h4>
+                        <p id="dropdownUserEmail"></p>
+                    </div>
+                </div>
+                <a class="dropdown-item" href="#profile" onclick="showSection('profile'); return false;">
+                    <i class="fas fa-user"></i> My profile
+                </a>
+                <a class="dropdown-item" href="#settings" onclick="showSection('settings'); return false;">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+                <a class="dropdown-item" href="index.html">
+                    <i class="fas fa-globe"></i> Public site
+                </a>
+                <a class="dropdown-item" href="#" onclick="logout(); return false;">
+                    <i class="fas fa-sign-out-alt"></i> Sign out
+                </a>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <!-- ============================ OVERVIEW ============================ -->
+            <section id="overview" class="dashboard-section active">
+                <h2 id="overviewGreeting">Dashboard Overview</h2>
+                <p class="section-subtitle" id="overviewSubtitle">Loading your latest data…</p>
+
+                <div class="stats-grid">
+                    <div class="stat-card dashboard-stat">
+                        <div class="stat-icon blue"><i class="fas fa-clipboard-check"></i></div>
+                        <div class="stat-info">
+                            <h3 id="statRegistrations">—</h3>
+                            <p>Registrations</p>
+                        </div>
+                    </div>
+                    <div class="stat-card dashboard-stat">
+                        <div class="stat-icon green"><i class="fas fa-bed"></i></div>
+                        <div class="stat-info">
+                            <h3 id="statBookings">—</h3>
+                            <p>Room Bookings</p>
+                        </div>
+                    </div>
+                    <div class="stat-card dashboard-stat">
+                        <div class="stat-icon orange"><i class="fas fa-bell"></i></div>
+                        <div class="stat-info">
+                            <h3 id="statNotifications">—</h3>
+                            <p>Unread Alerts</p>
+                        </div>
+                    </div>
+                    <div class="stat-card dashboard-stat">
+                        <div class="stat-icon purple"><i class="fas fa-book-reader"></i></div>
+                        <div class="stat-info">
+                            <h3 id="statLoans">—</h3>
+                            <p>Library Loans</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-cards">
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-stream"></i> Registration status</h3>
+                        <div class="schedule-list" id="overviewRegistrations">
+                            <p class="empty-state">Nothing loaded yet.</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-bullhorn"></i> Latest notifications</h3>
+                        <div class="announcement-list" id="overviewNotifications">
+                            <p class="empty-state">Nothing loaded yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================ PROFILE ============================= -->
+            <section id="profile" class="dashboard-section">
+                <h2>My Profile</h2>
+
+                <div class="profile-container">
+                    <div class="profile-card">
+                        <div class="profile-header-card">
+                            <div class="profile-avatar-large">
+                                <span id="profileAvatar">--</span>
+                            </div>
+                            <h3 id="profileFullName">Loading…</h3>
+                            <p id="profileStudentId">Student ID: —</p>
+                            <span class="role-badge" id="profileRole">Student</span>
+                        </div>
+
+                        <form id="profileForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">First Name</label>
+                                    <input type="text" id="firstName" name="first_name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name</label>
+                                    <input type="text" id="lastName" name="last_name" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="profileEmail">Email</label>
+                                <input type="email" id="profileEmail" readonly>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="profilePhone">Phone Number</label>
+                                <input type="tel" id="profilePhone" name="phone">
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="profileDob">Date of Birth</label>
+                                    <input type="date" id="profileDob" name="date_of_birth">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profileGender">Gender</label>
+                                    <select id="profileGender" name="gender">
+                                        <option value="">Not set</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="profileAddress">Home Address</label>
+                                <input type="text" id="profileAddress" name="address">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="profileEmergency">Emergency Contact</label>
+                                <input type="text" id="profileEmergency" name="emergency_contact">
+                            </div>
+
+                            <button type="submit" class="save-btn" id="profileSaveBtn">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================= REGISTRATIONS ========================== -->
+            <section id="registrations" class="dashboard-section">
+                <h2>My Registrations</h2>
+
+                <div class="table-container">
+                    <table class="dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>Reference</th>
+                                <th>Programme</th>
+                                <th>Level</th>
+                                <th>Semester</th>
+                                <th>Registered</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="registrationsTable">
+                            <tr><td colspan="6" class="empty-state">Loading…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- =========================== BOOKINGS ============================= -->
+            <section id="bookings" class="dashboard-section">
+                <h2>Room Bookings</h2>
+
+                <div class="bookings-container">
+                    <div class="current-booking">
+                        <h3>Current accommodation</h3>
+                        <div id="currentBooking">
+                            <p class="empty-state">Loading…</p>
+                        </div>
+                    </div>
+
+                    <div class="booking-history">
+                        <h3>Booking history</h3>
+                        <div class="table-container">
+                            <table class="dashboard-table">
+                                <thead>
+                                    <tr>
+                                        <th>Reference</th>
+                                        <th>Dormitory</th>
+                                        <th>Room</th>
+                                        <th>Semester</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bookingHistory">
+                                    <tr><td colspan="6" class="empty-state">Loading…</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================ LIBRARY ============================= -->
+            <section id="library" class="dashboard-section">
+                <h2>Library</h2>
+
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-bookmark"></i> My loans</h3>
+                    <div class="table-container">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Borrowed</th>
+                                    <th>Due</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="loansTable">
+                                <tr><td colspan="5" class="empty-state">Loading…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-search"></i> Catalogue</h3>
+                    <div class="toolbar">
+                        <input type="search" id="librarySearch" placeholder="Search by title, author or ISBN…">
+                        <button class="filter-btn" onclick="loadCatalogue()"><i class="fas fa-search"></i> Search</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Author</th>
+                                    <th>Category</th>
+                                    <th>Available</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="catalogueTable">
+                                <tr><td colspan="5" class="empty-state">Loading…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================= NOTIFICATIONS ========================== -->
+            <section id="notifications" class="dashboard-section">
+                <h2><i class="fas fa-bell"></i> Notifications</h2>
+
+                <div class="notifications-container">
+                    <div class="notification-filters">
+                        <button class="filter-btn active" data-filter="all" onclick="filterNotifications('all')">All</button>
+                        <button class="filter-btn" data-filter="unread" onclick="filterNotifications('unread')">Unread</button>
+                        <button class="filter-btn" onclick="markAllNotificationsRead()">Mark all read</button>
+                    </div>
+                    <div class="notification-list" id="notificationList">
+                        <p class="empty-state">Loading…</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================ SETTINGS ============================ -->
+            <section id="settings" class="dashboard-section">
+                <h2>Settings</h2>
+
+                <div class="settings-container">
+                    <div class="settings-card">
+                        <h3><i class="fas fa-key"></i> Change password</h3>
+                        <form id="passwordForm">
+                            <div class="form-group">
+                                <label for="currentPassword">Current password</label>
+                                <input type="password" id="currentPassword" autocomplete="current-password" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="newPassword">New password</label>
+                                    <input type="password" id="newPassword" minlength="8" autocomplete="new-password" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="confirmPassword">Confirm new password</label>
+                                    <input type="password" id="confirmPassword" minlength="8" autocomplete="new-password" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="save-btn" id="passwordSaveBtn">
+                                <i class="fas fa-lock"></i> Update password
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3><i class="fas fa-sliders-h"></i> Preferences</h3>
+                        <div class="setting-item">
+                            <div class="toggle-info">
+                                <h4>Email notifications</h4>
+                                <p>Receive an email copy of important account alerts.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="prefEmail" onchange="savePreference('email_notifications', this.checked)">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="toggle-info">
+                                <h4>Deadline reminders</h4>
+                                <p>Show reminders for assignment and registration deadlines.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="prefReminders" onchange="savePreference('deadline_reminders', this.checked)">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="toggle-info">
+                                <h4>Compact tables</h4>
+                                <p>Fit more rows on screen in the admin console.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="prefCompact" onchange="savePreference('compact_tables', this.checked)">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================= ADMIN CONSOLE ========================== -->
+            <section id="admin" class="dashboard-section admin-only" hidden>
+                <h2>Admin Console</h2>
+                <p class="section-subtitle">Approve registrations, allocate rooms and manage accounts.</p>
+
+                <div class="admin-tabs" id="adminTabs">
+                    <button class="filter-btn active" data-tab="stats" onclick="showAdminTab('stats')">Overview</button>
+                    <button class="filter-btn" data-tab="students" onclick="showAdminTab('students')">Students</button>
+                    <button class="filter-btn" data-tab="registrations" onclick="showAdminTab('registrations')">Registrations</button>
+                    <button class="filter-btn" data-tab="bookings" onclick="showAdminTab('bookings')">Bookings</button>
+                    <button class="filter-btn" data-tab="rooms" onclick="showAdminTab('rooms')">Rooms</button>
+                    <button class="filter-btn" data-tab="dormitories" onclick="showAdminTab('dormitories')">Dormitories</button>
+                    <button class="filter-btn admin-only" data-tab="users" hidden onclick="showAdminTab('users')">Accounts</button>
+                </div>
+
+                <div class="admin-panel active" id="admin-stats">
+                    <div class="stats-grid" id="adminStatsGrid"></div>
+                    <div class="dashboard-cards">
+                        <div class="dashboard-card">
+                            <h3><i class="fas fa-clipboard-list"></i> Recent registrations</h3>
+                            <div class="table-container">
+                                <table class="dashboard-table">
+                                    <thead>
+                                        <tr><th>Student</th><th>Programme</th><th>Semester</th><th>Status</th></tr>
+                                    </thead>
+                                    <tbody id="adminRecentRegistrations">
+                                        <tr><td colspan="4" class="empty-state">Loading…</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3><i class="fas fa-bed"></i> Recent bookings</h3>
+                            <div class="table-container">
+                                <table class="dashboard-table">
+                                    <thead>
+                                        <tr><th>Student</th><th>Room</th><th>Status</th></tr>
+                                    </thead>
+                                    <tbody id="adminRecentBookings">
+                                        <tr><td colspan="3" class="empty-state">Loading…</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-panel" id="admin-students">
+                    <div class="toolbar">
+                        <select id="studentStatusFilter" onchange="loadAdminStudents()">
+                            <option value="">All statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                        <button class="filter-btn" onclick="loadAdminStudents()"><i class="fas fa-sync"></i> Refresh</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr><th>Student</th><th>Number</th><th>Contact</th><th>Registrations</th><th>Booking</th><th>Status</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody id="adminStudentsTable">
+                                <tr><td colspan="7" class="empty-state">Loading…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="admin-panel" id="admin-registrations">
+                    <div class="toolbar">
+                        <select id="registrationStatusFilter" onchange="loadAdminRegistrations()">
+                            <option value="">All statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                        <button class="filter-btn" onclick="loadAdminRegistrations()"><i class="fas fa-sync"></i> Refresh</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr><th>Student</th><th>Programme</th><th>Dept</th><th>Level</th><th>Semester</th><th>Status</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody id="adminRegistrationsTable">
+                                <tr><td colspan="7" class="empty-state">Loading…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="admin-panel" id="admin-bookings">
+                    <div class="toolbar">
+                        <select id="bookingStatusFilter" onchange="loadAdminBookings()">
+                            <option value="">All statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                        <button class="filter-btn" onclick="loadAdminBookings()"><i class="fas fa-sync"></i> Refresh</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr><th>Reference</th><th>Student</th><th>Dormitory</th><th>Room</th><th>Semester</th><th>Status</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody id="adminBookingsTable">
+                                <tr><td colspan="7" class="empty-state">Loading…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="admin-panel" id="admin-rooms">
+                    <div class="toolbar">
+                        <select id="roomDormFilter" onchange="loadAdminRooms()">
+                            <option value="">All dormitories</option>
+                        </select>
+                        <button class="filter-btn" onclick="loadAdminRooms()"><i class="fas fa-sync"></i> Refresh</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr><th>Dormitory</th><th>Room</th><th>Type</th><th>Occupancy</th><th>Available</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody id="adminRoomsTable">
+                                <tr><td colspan="6" class="empty-state">Loading…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="admin-panel" id="admin-dormitories">
+                    <div class="table-container">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr><th>Dormitory</th><th>Type</th><th>Rooms</th><th>Beds</th><th>Occupancy</th><th>Rate / semester</th></tr>
+                            </thead>
+                            <tbody id="adminDormitoriesTable">
+                                <tr><td colspan="6" class="empty-state">Loading…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="admin-panel" id="admin-users">
+                    <div class="toolbar">
+                        <select id="userRoleFilter" onchange="loadAdminUsers()">
+                            <option value="">All roles</option>
+                            <option value="admin">Admins</option>
+                            <option value="staff">Staff</option>
+                            <option value="student">Students</option>
+                        </select>
+                        <button class="filter-btn" onclick="loadAdminUsers()"><i class="fas fa-sync"></i> Refresh</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr><th>Name</th><th>Email</th><th>Role</th><th>Last login</th><th>Status</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody id="adminUsersTable">
+                                <tr><td colspan="6" class="empty-state">Loading…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

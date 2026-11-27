@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+config/local.php
+config/installed.lock
+.qoder/
+.vscode/
+uploads/
+vendor/
+node_modules/
+*.log
+/tmp_view.png
