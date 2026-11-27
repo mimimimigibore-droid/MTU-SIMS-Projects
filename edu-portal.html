@@ -1,0 +1,3000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect - Student Learning Portal</title>
+    <link rel="icon" type="image/png" href="images/mtu-logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #00cec9;
+            --accent: #fd79a8;
+            --dark: #2d3436;
+            --light: #dfe6e9;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --danger: #e17055;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .portal-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .portal-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .portal-logo i {
+            font-size: 2rem;
+        }
+
+        .portal-logo img {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: contain;
+        }
+
+        .portal-nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .portal-nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .portal-nav a:hover,
+        .portal-nav a.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .notification-bell {
+            position: relative;
+            font-size: 1.3rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--accent);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .portal-main {
+            margin-top: 80px;
+            padding: 2rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .welcome-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .welcome-text h1 {
+            color: var(--dark);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-text p {
+            color: #636e72;
+        }
+
+        .date-display {
+            text-align: right;
+            color: #636e72;
+        }
+
+        .date-display .day {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Stats Cards */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-box {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-icon.blue { background: #e3f2fd; color: #2196f3; }
+        .stat-icon.green { background: #e8f5e9; color: #4caf50; }
+        .stat-icon.orange { background: #fff3e0; color: #ff9800; }
+        .stat-icon.pink { background: #fce4ec; color: #e91e63; }
+
+        .stat-info h3 {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-info p {
+            color: #636e72;
+            font-size: 0.9rem;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        /* Courses Section */
+        .section-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header h2 {
+            color: var(--dark);
+            font-size: 1.3rem;
+        }
+
+        .view-all-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .course-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .course-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .course-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .course-thumb {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .course-thumb.cs { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .course-thumb.math { background: linear-gradient(135deg, #f093fb, #f5576c); }
+        .course-thumb.eng { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+        .course-thumb.bio { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+
+        .course-details {
+            flex: 1;
+        }
+
+        .course-details h4 {
+            color: var(--dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .course-details p {
+            color: #636e72;
+            font-size: 0.85rem;
+        }
+
+        .course-meta {
+            text-align: right;
+        }
+
+        .progress-ring {
+            width: 50px;
+            height: 50px;
+            position: relative;
+        }
+
+        .progress-ring svg {
+            transform: rotate(-90deg);
+        }
+
+        .progress-ring circle {
+            fill: none;
+            stroke-width: 4;
+        }
+
+        .progress-ring .bg {
+            stroke: #e0e0e0;
+        }
+
+        .progress-ring .progress {
+            stroke: var(--primary);
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.5s ease;
+        }
+
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        /* Sidebar Sections */
+        .sidebar-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Assignments */
+        .assignment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .assignment-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-left: 4px solid var(--primary);
+            background: #f8f9fa;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .assignment-item.urgent {
+            border-left-color: var(--danger);
+        }
+
+        .assignment-item.pending {
+            border-left-color: var(--warning);
+        }
+
+        .assignment-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        .assignment-info {
+            flex: 1;
+        }
+
+        .assignment-info h4 {
+            color: var(--dark);
+            font-size: 0.95rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .assignment-info p {
+            color: #636e72;
+            font-size: 0.8rem;
+        }
+
+        .due-date {
+            font-size: 0.75rem;
+            color: var(--danger);
+            font-weight: 600;
+        }
+
+        /* Schedule */
+        .schedule-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .schedule-item {
+            display: flex;
+            gap: 1rem;
+            padding: 0.8rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .time-slot {
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .time-slot .start {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .time-slot .duration {
+            font-size: 0.75rem;
+            color: #636e72;
+        }
+
+        .event-details h4 {
+            color: var(--dark);
+            font-size: 0.9rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .event-details p {
+            color: #636e72;
+            font-size: 0.8rem;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .action-btn i {
+            font-size: 1.5rem;
+        }
+
+        .action-btn span {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .portal-nav {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-row {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .welcome-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .date-display {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* NEW SECTIONS STYLES FOR EDU-PORTAL */
+
+        /* Portal Sections */
+        .portal-section {
+            padding: 3rem 0;
+            background: white;
+            margin: 2rem 0;
+            border-radius: 20px;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-intro {
+            text-align: center;
+            color: #636e72;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ACADEMICS SECTION */
+        .academic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .academic-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .academic-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .academic-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .academic-icon i {
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .academic-card h3 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .academic-card p {
+            color: #636e72;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .academic-card ul {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .academic-card li {
+            padding: 0.3rem 0;
+            color: #636e72;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .academic-card li i {
+            color: var(--success);
+        }
+
+        .explore-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+
+        .explore-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .academic-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            text-align: center;
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .academic-stats h4 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .academic-stats p {
+            color: #636e72;
+            font-size: 0.9rem;
+        }
+
+        /* CAMPUSES SECTION */
+        .campuses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .campus-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .campus-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .campus-card.featured {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .campus-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .campus-card.featured .campus-image {
+            height: 100%;
+        }
+
+        .campus-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .campus-card:hover .campus-image img {
+            transform: scale(1.05);
+        }
+
+        .campus-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--primary);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .campus-info {
+            padding: 1.5rem;
+        }
+
+        .campus-info h3 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .campus-location {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .campus-features {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+
+        .campus-features span {
+            background: #f0f0f0;
+            padding: 0.3rem 0.6rem;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            color: #636e72;
+        }
+
+        .campus-features span i {
+            margin-right: 0.2rem;
+            color: var(--primary);
+        }
+
+        .campus-btn {
+            background: none;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .campus-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* OFFICES SECTION */
+        .offices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .office-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .office-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .office-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--success), var(--secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .office-icon i {
+            font-size: 1.3rem;
+            color: white;
+        }
+
+        .office-card h3 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .office-card > p {
+            color: #636e72;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .office-contact p {
+            color: #636e72;
+            font-size: 0.85rem;
+            margin: 0.2rem 0;
+        }
+
+        .office-contact i {
+            color: var(--primary);
+            margin-right: 0.5rem;
+            width: 15px;
+        }
+
+        .office-hours {
+            display: block;
+            background: #e8f5e9;
+            padding: 0.4rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            color: var(--success);
+            margin-top: 1rem;
+        }
+
+        /* RESEARCH SECTION */
+        .research-highlight {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            align-items: center;
+        }
+
+        .research-image {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .research-image img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .research-content h3 {
+            color: var(--dark);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .research-content p {
+            color: #636e72;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .research-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .research-stats h4 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .research-stats p {
+            color: #636e72;
+            margin: 0;
+            font-size: 0.85rem;
+        }
+
+        .research-areas h3 {
+            text-align: center;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .areas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .area-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .area-card:hover {
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .area-card i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+        }
+
+        .area-card h4 {
+            color: var(--dark);
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+        }
+
+        .area-card p {
+            color: #636e72;
+            font-size: 0.85rem;
+        }
+
+        /* SERVICES SECTION */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .service-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--accent), var(--warning));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .service-icon i {
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        .service-card h3 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .service-card p {
+            color: #636e72;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .service-link:hover {
+            color: var(--secondary);
+        }
+
+        /* STUDENT LIFE SECTION */
+        .life-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .life-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .life-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .life-image {
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .life-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .life-card:hover .life-image img {
+            transform: scale(1.05);
+        }
+
+        .life-content {
+            padding: 1.5rem;
+        }
+
+        .life-content h3 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .life-content h3 i {
+            color: var(--primary);
+            margin-right: 0.5rem;
+        }
+
+        .life-content p {
+            color: #636e72;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+
+        .life-content ul {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+
+        .life-content li {
+            padding: 0.2rem 0;
+            color: #636e72;
+            font-size: 0.85rem;
+        }
+
+        .life-content li::before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .life-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+
+        .life-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .testimonials {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .testimonials h3 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .testimonial p {
+            font-style: italic;
+            color: #636e72;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-author strong {
+            display: block;
+            color: var(--dark);
+            margin-bottom: 0.2rem;
+        }
+
+        .testimonial-author span {
+            color: #636e72;
+            font-size: 0.85rem;
+        }
+
+        /* NEWS SECTION */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .news-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .news-card.featured {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .news-image {
+            position: relative;
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .news-card.featured .news-image {
+            height: 100%;
+        }
+
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .news-card:hover .news-image img {
+            transform: scale(1.05);
+        }
+
+        .news-category {
+            position: absolute;
+            top: 0.8rem;
+            left: 0.8rem;
+            background: var(--primary);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .news-content {
+            padding: 1.2rem;
+        }
+
+        .news-date {
+            color: #636e72;
+            font-size: 0.75rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .news-content h3 {
+            color: var(--dark);
+            margin-bottom: 0.6rem;
+            font-size: 1rem;
+        }
+
+        .news-card.featured .news-content h3 {
+            font-size: 1.2rem;
+        }
+
+        .news-content p {
+            color: #636e72;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin-bottom: 0.8rem;
+        }
+
+        .read-more {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .read-more:hover {
+            color: var(--secondary);
+        }
+
+        .news-archive {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .view-archive-btn {
+            display: inline-block;
+            background: white;
+            color: var(--primary);
+            padding: 0.6rem 1.5rem;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .view-archive-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* CONTACTS SECTION */
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-info-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .contact-info-card h3 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item i {
+            font-size: 1.2rem;
+            color: var(--primary);
+            width: 25px;
+        }
+
+        .contact-item strong {
+            display: block;
+            color: var(--dark);
+            margin-bottom: 0.2rem;
+            font-size: 0.9rem;
+        }
+
+        .contact-item p {
+            color: #636e72;
+            font-size: 0.85rem;
+        }
+
+        .social-links {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .social-links h4 {
+            color: var(--dark);
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .social-icon {
+            width: 35px;
+            height: 35px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .social-icon:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .contact-form-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .contact-form-card h3 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--dark);
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.6rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .map-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            padding: 1.5rem;
+            color: white;
+        }
+
+        .map-card h3 {
+            margin-bottom: 1rem;
+        }
+
+        .map-placeholder {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .map-placeholder i {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .map-placeholder p {
+            margin: 0;
+        }
+
+        .map-note {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            margin-top: 0.3rem;
+        }
+
+        .view-map-btn {
+            display: block;
+            background: white;
+            color: var(--primary);
+            text-align: center;
+            padding: 0.6rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+
+        .view-map-btn:hover {
+            transform: scale(1.02);
+        }
+
+        /* Responsive for New Sections */
+        @media (max-width: 1024px) {
+            .academic-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .campus-card.featured {
+                grid-template-columns: 1fr;
+            }
+            
+            .research-highlight {
+                grid-template-columns: 1fr;
+            }
+            
+            .news-card.featured {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .academic-stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+            
+            .academic-stats h4 {
+                font-size: 1.5rem;
+            }
+            
+            .research-stats {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .life-categories {
+                grid-template-columns: 1fr;
+            }
+            
+            .contacts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .social-icons {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .academic-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .offices-grid,
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .areas-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-container {
+                padding: 0 1rem;
+            }
+        }
+
+        /* =====================================================================
+           Live portal components (data comes from api/portal/*)
+           ===================================================================== */
+
+        .portal-nav {
+            flex: 1;
+            justify-content: center;
+            gap: 0.35rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .portal-nav::-webkit-scrollbar { display: none; }
+        .portal-nav a { white-space: nowrap; font-size: 0.92rem; }
+
+        /* Header menus */
+        .icon-btn {
+            position: relative;
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            color: var(--dark);
+            cursor: pointer;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease;
+        }
+
+        .icon-btn:hover { background: #f1f3f5; }
+
+        .user-menu { position: relative; }
+
+        .dropdown {
+            position: absolute;
+            top: calc(100% + 12px);
+            right: 0;
+            width: min(360px, calc(100vw - 2rem));
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 18px 50px rgba(0,0,0,0.18);
+            padding: 0.5rem;
+            display: none;
+            z-index: 1200;
+            text-align: left;
+        }
+
+        .dropdown.open { display: block; }
+
+        .dropdown-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.5rem 0.75rem;
+        }
+
+        .dropdown-head h4 { font-size: 0.95rem; color: var(--dark); }
+
+        .link-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.8rem;
+            font-family: inherit;
+        }
+
+        .dropdown-list { max-height: 320px; overflow-y: auto; }
+
+        .dropdown-item {
+            display: block;
+            width: 100%;
+            text-align: left;
+            border: none;
+            background: none;
+            cursor: pointer;
+            padding: 0.7rem 0.75rem;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            color: var(--dark);
+            font-family: inherit;
+        }
+
+        .dropdown-item:hover { background: #f8f9fa; }
+        .dropdown-item small { display: block; color: #8a9199; margin-top: 0.15rem; font-weight: 400; }
+        .dropdown-item.unread { background: #f4f2ff; }
+
+        .account-head {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding: 0.75rem;
+            border-bottom: 1px solid #eef0f2;
+            margin-bottom: 0.35rem;
+        }
+
+        .account-head strong { display: block; color: var(--dark); font-size: 0.95rem; }
+        .account-head p { color: #7a828a; font-size: 0.8rem; }
+        .user-avatar.large { width: 46px; height: 46px; cursor: default; }
+
+        /* Section shells */
+        .section-heading {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-heading h2 {
+            color: var(--dark);
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .section-heading h2 i { color: var(--primary); }
+
+        .section-intro.left {
+            text-align: left;
+            margin: 0.4rem 0 0;
+            max-width: none;
+            font-size: 0.95rem;
+        }
+
+        .section-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
+        .filter-input {
+            padding: 0.6rem 0.9rem;
+            border: 1px solid #dfe6e9;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            background: #fff;
+            min-width: 180px;
+            color: var(--dark);
+        }
+
+        .filter-input:focus { outline: 2px solid rgba(108,92,231,0.35); border-color: var(--primary); }
+
+        .primary-btn, .ghost-btn {
+            border-radius: 10px;
+            padding: 0.62rem 1.05rem;
+            font-weight: 600;
+            font-size: 0.88rem;
+            font-family: inherit;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .primary-btn { background: linear-gradient(135deg, var(--primary), #8b7cf6); border: none; color: #fff; }
+        .primary-btn:hover { transform: translateY(-1px); }
+        .primary-btn:disabled { opacity: 0.6; cursor: progress; transform: none; }
+        .ghost-btn { background: #fff; border: 1px solid #dfe6e9; color: var(--dark); }
+        .ghost-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+        .empty-state { padding: 1.6rem 1rem; text-align: center; color: #8a9199; font-size: 0.9rem; }
+
+        /* Course cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .course-card {
+            background: #f8f9fa;
+            border: 1px solid #eef0f2;
+            border-radius: 16px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .course-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.08); }
+        .course-card-top { display: flex; gap: 0.8rem; align-items: flex-start; }
+
+        .course-card-thumb {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.15rem;
+            flex: 0 0 auto;
+        }
+
+        .course-card-thumb.blue { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .course-card-thumb.pink { background: linear-gradient(135deg, #f093fb, #f5576c); }
+        .course-card-thumb.orange { background: linear-gradient(135deg, #f6d365, #fda085); }
+        .course-card-thumb.green { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+
+        .course-thumb.blue { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .course-thumb.pink { background: linear-gradient(135deg, #f093fb, #f5576c); }
+        .course-thumb.orange { background: linear-gradient(135deg, #f6d365, #fda085); }
+        .course-thumb.green { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+
+        #dashboard, .portal-section { scroll-margin-top: 96px; }
+        .course-card h4 { color: var(--dark); font-size: 1rem; }
+        .course-card .meta { color: #7a828a; font-size: 0.8rem; margin-top: 0.2rem; }
+
+        .progress-bar { height: 8px; border-radius: 99px; background: #e6e9ee; overflow: hidden; }
+        .progress-bar span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--primary), var(--secondary)); }
+
+        .course-card-foot { display: flex; justify-content: space-between; font-size: 0.8rem; color: #636e72; }
+        .course-card-foot strong { color: var(--dark); }
+
+        /* Generic list cards */
+        .stack { display: flex; flex-direction: column; gap: 0.9rem; }
+
+        .list-card {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8f9fa;
+            border-left: 4px solid var(--primary);
+            border-radius: 0 14px 14px 0;
+            padding: 1rem 1.15rem;
+        }
+
+        .list-card.is-overdue { border-left-color: var(--danger); }
+        .list-card.is-done { border-left-color: var(--success); }
+        .list-main { display: flex; gap: 0.85rem; align-items: flex-start; min-width: 0; flex: 1; }
+
+        .list-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: #fff;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+        }
+
+        .list-card h4 { color: var(--dark); font-size: 0.98rem; }
+        .list-card .meta { color: #7a828a; font-size: 0.8rem; margin-top: 0.15rem; }
+        .list-card .desc {
+            color: #636e72;
+            font-size: 0.84rem;
+            margin-top: 0.4rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .list-side { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+
+        /* Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 99px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            background: #eef0f2;
+            color: #636e72;
+            white-space: nowrap;
+        }
+
+        .badge.success { background: #e6f9f1; color: #00936f; }
+        .badge.warning { background: #fff5e0; color: #b97a00; }
+        .badge.danger { background: #fdecea; color: #c0392b; }
+        .badge.info { background: #eaf2ff; color: #2563eb; }
+        .badge.muted { background: #eef0f2; color: #7a828a; }
+
+        /* Tabs */
+        .tab-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+
+        .tab {
+            border: 1px solid #dfe6e9;
+            background: #fff;
+            border-radius: 99px;
+            padding: 0.45rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #636e72;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+
+        .tab:hover { border-color: var(--primary); color: var(--primary); }
+        .tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+        /* Tables */
+        .table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid #eef0f2; }
+        .data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+
+        .data-table th {
+            text-align: left;
+            padding: 0.85rem 1rem;
+            background: #f8f9fa;
+            color: #636e72;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+        }
+
+        .data-table td { padding: 0.85rem 1rem; border-top: 1px solid #eef0f2; color: var(--dark); }
+        .data-table tr:hover td { background: #fbfbfd; }
+
+        .data-table input {
+            width: 90px;
+            padding: 0.4rem 0.5rem;
+            border: 1px solid #dfe6e9;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        /* Summary strip */
+        .summary-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-pill { background: #f8f9fa; border-radius: 14px; padding: 1rem 1.15rem; }
+        .stat-pill span { display: block; color: #7a828a; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .stat-pill strong { display: block; margin-top: 0.3rem; font-size: 1.5rem; color: var(--dark); }
+        .scale-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+
+        /* Schedule */
+        .day-card { background: #f8f9fa; border-radius: 16px; padding: 1rem 1.15rem; }
+        .day-card-head { display: flex; align-items: baseline; gap: 0.75rem; margin-bottom: 0.75rem; }
+        .day-card-head .day-num { font-size: 1.6rem; font-weight: 700; color: var(--primary); line-height: 1; }
+        .day-card-head h4 { color: var(--dark); font-size: 0.95rem; }
+        .day-card-head p { color: #7a828a; font-size: 0.78rem; }
+        .day-events { display: flex; flex-direction: column; gap: 0.5rem; }
+
+        .event-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+            background: #fff;
+            border-radius: 10px;
+            padding: 0.65rem 0.85rem;
+        }
+
+        .event-row .time { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--primary); font-size: 0.82rem; min-width: 110px; }
+        .event-row h5 { color: var(--dark); font-size: 0.9rem; }
+        .event-row .meta { color: #7a828a; font-size: 0.78rem; }
+
+        /* Messages */
+        .message-layout { display: grid; grid-template-columns: 340px 1fr; gap: 1.25rem; align-items: start; }
+        .message-panel, .thread-panel { background: #f8f9fa; border-radius: 16px; padding: 1rem; min-height: 320px; }
+
+        .message-item {
+            width: 100%;
+            text-align: left;
+            border: none;
+            background: #fff;
+            border-radius: 12px;
+            padding: 0.8rem 0.9rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            font-family: inherit;
+            display: block;
+        }
+
+        .message-item:hover { box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+        .message-item.unread { border-left: 3px solid var(--primary); }
+        .message-item h5 { color: var(--dark); font-size: 0.9rem; }
+        .message-item p { color: #7a828a; font-size: 0.8rem; margin-top: 0.2rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .message-item time { color: #a2a9b0; font-size: 0.72rem; }
+
+        .thread-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+        .thread-head h4 { color: var(--dark); }
+        .thread-head p { color: #7a828a; font-size: 0.8rem; }
+        .thread-body { display: flex; flex-direction: column; gap: 0.6rem; max-height: 380px; overflow-y: auto; padding-right: 0.25rem; }
+
+        .bubble {
+            max-width: 78%;
+            padding: 0.65rem 0.85rem;
+            border-radius: 14px;
+            background: #fff;
+            font-size: 0.87rem;
+            color: var(--dark);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .bubble.mine { align-self: flex-end; background: var(--primary); color: #fff; }
+        .bubble small { display: block; margin-top: 0.35rem; opacity: 0.7; font-size: 0.7rem; }
+        .thread-compose { display: flex; gap: 0.6rem; margin-top: 1rem; }
+
+        .thread-compose textarea {
+            flex: 1;
+            min-height: 46px;
+            max-height: 120px;
+            resize: vertical;
+            border: 1px solid #dfe6e9;
+            border-radius: 10px;
+            padding: 0.6rem 0.8rem;
+            font-family: inherit;
+            font-size: 0.88rem;
+        }
+
+        /* Modal */
+        .portal-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 2500;
+            background: rgba(20, 24, 40, 0.55);
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 3.5rem 1rem;
+            overflow-y: auto;
+        }
+
+        .portal-modal[hidden] { display: none; }
+
+        .portal-modal-card {
+            width: min(620px, 100%);
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+            animation: modalIn 0.2s ease;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        .portal-modal-card header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.1rem 1.35rem;
+            border-bottom: 1px solid #eef0f2;
+        }
+
+        .portal-modal-card header h3 { color: var(--dark); font-size: 1.1rem; }
+
+        .modal-close {
+            border: none;
+            background: #f1f3f5;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 1.15rem;
+            cursor: pointer;
+            color: #636e72;
+            line-height: 1;
+        }
+
+        .portal-modal-body { padding: 1.35rem; }
+        .portal-modal-body form { display: flex; flex-direction: column; gap: 0.9rem; }
+
+        .field { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.85rem; color: #636e72; font-weight: 600; }
+
+        .field input, .field select, .field textarea {
+            border: 1px solid #dfe6e9;
+            border-radius: 10px;
+            padding: 0.65rem 0.8rem;
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--dark);
+            background: #fff;
+            font-weight: 400;
+        }
+
+        .field textarea { min-height: 110px; resize: vertical; }
+        .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid rgba(108,92,231,0.3); border-color: var(--primary); }
+        .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 0.35rem; }
+
+        .form-alert { background: #fdecea; color: #c0392b; border-radius: 10px; padding: 0.7rem 0.85rem; font-size: 0.85rem; }
+        .form-alert[hidden] { display: none; }
+        .form-alert.success { background: #e6f9f1; color: #00936f; }
+
+        /* Login gate */
+        body.gate-open { overflow: hidden; }
+
+        .login-gate {
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .login-gate[hidden] { display: none; }
+
+        .login-card {
+            width: min(420px, 100%);
+            background: #fff;
+            border-radius: 22px;
+            padding: 2rem;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .login-brand { display: flex; align-items: center; gap: 0.6rem; color: var(--primary); font-weight: 700; font-size: 1.2rem; }
+        .login-brand i { font-size: 1.6rem; }
+        .login-brand img { width: 36px; height: 36px; border-radius: 50%; object-fit: contain; }
+        .login-card h2 { color: var(--dark); font-size: 1.5rem; }
+        .login-sub { color: #7a828a; font-size: 0.88rem; margin-top: -0.4rem; }
+        .login-card .submit-btn { margin-top: 0.3rem; }
+        .login-links { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--primary); font-weight: 600; }
+        .login-links a { color: inherit; text-decoration: none; }
+        .login-links a:hover { text-decoration: underline; }
+
+        /* Toasts */
+        .toast-stack {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            z-index: 4000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            max-width: min(360px, calc(100vw - 3rem));
+        }
+
+        .toast {
+            background: #2d3436;
+            color: #fff;
+            border-radius: 12px;
+            padding: 0.8rem 1rem;
+            font-size: 0.87rem;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+            animation: toastIn 0.25s ease;
+            border-left: 4px solid var(--primary);
+        }
+
+        .toast.success { border-left-color: var(--success); }
+        .toast.error { border-left-color: var(--danger); }
+        .toast.warning { border-left-color: var(--warning); }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        @media (max-width: 900px) {
+            .portal-nav { display: none; }
+            .message-layout { grid-template-columns: 1fr; }
+            .field-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="portal-header">
+        <div class="portal-logo">
+            <img src="images/mtu-logo.png" alt="MTU logo">
+            <span>EduConnect</span>
+        </div>
+        
+        <nav class="portal-nav" id="portalNav">
+            <a href="#dashboard" class="active">Dashboard</a>
+            <a href="#courses">My Courses</a>
+            <a href="#assignments">Assignments</a>
+            <a href="#schedule">Schedule</a>
+            <a href="#grades">Grades</a>
+            <a href="#messages">Messages</a>
+            <a href="#academics">Academics</a>
+            <a href="#student-life">Student Life</a>
+            <a href="#news">News</a>
+            <a href="#contacts">Contacts</a>
+        </nav>
+        
+        <div class="user-menu" id="userMenu">
+            <button type="button" class="icon-btn" id="notifBell" aria-label="Notifications" aria-expanded="false">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge" id="notifBadge" hidden>0</span>
+            </button>
+            <button type="button" class="user-avatar" id="userAvatar" aria-label="Account menu" aria-expanded="false">--</button>
+
+            <div class="dropdown" id="notifDropdown">
+                <div class="dropdown-head">
+                    <h4>Notifications</h4>
+                    <button type="button" class="link-btn" id="markAllRead">Mark all read</button>
+                </div>
+                <div class="dropdown-list" id="notifList"></div>
+            </div>
+
+            <div class="dropdown" id="accountDropdown">
+                <div class="account-head">
+                    <div class="user-avatar large" id="accountAvatar">--</div>
+                    <div>
+                        <strong id="accountName">Not signed in</strong>
+                        <p id="accountMeta">EduConnect</p>
+                    </div>
+                </div>
+                <button type="button" class="dropdown-item" data-action="profile">Profile &amp; password</button>
+                <button type="button" class="dropdown-item" data-goto="#messages">Messages</button>
+                <button type="button" class="dropdown-item" data-goto="#grades">Grades</button>
+                <button type="button" class="dropdown-item" id="logoutBtn">Sign out</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="portal-main">
+        <!-- Welcome Section -->
+        <section class="welcome-section" id="dashboard">
+            <div class="welcome-header">
+                <div class="welcome-text">
+                    <h1>Welcome back, <span id="welcomeName">there</span> 👋</h1>
+                    <p id="welcomeSummary">Loading your dashboard…</p>
+                </div>
+                <div class="date-display">
+                    <div class="day" id="currentDay">04</div>
+                    <div class="month-year" id="currentMonthYear">May 2026</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Row -->
+        <div class="stats-row">
+            <div class="stat-box">
+                <div class="stat-icon blue">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="statCourses">–</h3>
+                    <p>Active Courses</p>
+                </div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-icon orange">
+                    <i class="fas fa-tasks"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="statPending">–</h3>
+                    <p>Pending Tasks</p>
+                </div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-icon green">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="statAverage">–</h3>
+                    <p>Average Grade</p>
+                </div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-icon pink">
+                    <i class="fas fa-award"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="statGpa">–</h3>
+                    <p>Current GPA</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+            <!-- Left Column -->
+            <div class="main-content">
+                <!-- My Courses -->
+                <section class="section-card">
+                    <div class="section-header">
+                        <h2><i class="fas fa-book"></i> My Courses</h2>
+                        <button class="view-all-btn" data-goto="#courses">View All →</button>
+                    </div>
+                    <div class="course-list" id="courseList">
+                        <p class="empty-state">Loading your courses…</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column -->
+            <div class="sidebar-stack">
+                <!-- Upcoming Assignments -->
+                <section class="section-card">
+                    <div class="section-header">
+                        <h2><i class="fas fa-clipboard-list"></i> Upcoming</h2>
+                        <button class="view-all-btn" data-goto="#assignments">All →</button>
+                    </div>
+                    <div class="assignment-list" id="upcomingList">
+                        <p class="empty-state">Loading deadlines…</p>
+                    </div>
+                </section>
+
+                <!-- Today's Schedule -->
+                <section class="section-card">
+                    <div class="section-header">
+                        <h2><i class="fas fa-calendar-day"></i> Today's Schedule</h2>
+                    </div>
+                    <div class="schedule-timeline" id="todaySchedule">
+                        <p class="empty-state">Loading today's classes…</p>
+                    </div>
+                </section>
+
+                <!-- Quick Actions -->
+                <section class="section-card">
+                    <div class="section-header">
+                        <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+                    </div>
+                    <div class="quick-actions">
+                        <button type="button" class="action-btn" data-action="submit-work">
+                            <i class="fas fa-upload"></i>
+                            <span>Submit Work</span>
+                        </button>
+                        <button type="button" class="action-btn" data-action="compose">
+                            <i class="fas fa-envelope"></i>
+                            <span>Message</span>
+                        </button>
+                        <button type="button" class="action-btn" data-action="groups">
+                            <i class="fas fa-users"></i>
+                            <span>Study Groups</span>
+                        </button>
+                        <button type="button" class="action-btn" data-goto="#grades">
+                            <i class="fas fa-chart-line"></i>
+                            <span>View Grades</span>
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- LIVE ACADEMIC SECTIONS (api/portal/*) -->
+    <section id="courses" class="portal-section">
+        <div class="section-container">
+            <div class="section-heading">
+                <div>
+                    <h2><i class="fas fa-book-open"></i> My Courses</h2>
+                    <p class="section-intro left">Everything you are enrolled in, with live progress and grades.</p>
+                </div>
+                <div class="section-tools">
+                    <input type="search" id="courseSearch" class="filter-input" placeholder="Search courses">
+                    <button type="button" class="ghost-btn" id="catalogueToggle">Browse catalogue</button>
+                </div>
+            </div>
+            <div class="card-grid" id="courseGrid">
+                <p class="empty-state">Loading courses…</p>
+            </div>
+            <div id="cataloguePanel" hidden>
+                <h3 style="margin:2rem 0 1rem;color:#2d3436;">Course catalogue</h3>
+                <div class="card-grid" id="catalogueGrid"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="assignments" class="portal-section">
+        <div class="section-container">
+            <div class="section-heading">
+                <div>
+                    <h2><i class="fas fa-clipboard-list"></i> Assignments</h2>
+                    <p class="section-intro left">Track every deadline, submit work and review your marks.</p>
+                </div>
+                <div class="section-tools">
+                    <select id="assignmentCourseFilter" class="filter-input">
+                        <option value="0">All courses</option>
+                    </select>
+                    <button type="button" class="primary-btn" id="newAssignmentBtn" hidden>
+                        <i class="fas fa-plus"></i> New assignment
+                    </button>
+                </div>
+            </div>
+            <div class="tab-row" id="assignmentTabs">
+                <button type="button" class="tab active" data-status="all">All</button>
+                <button type="button" class="tab" data-status="upcoming">Upcoming</button>
+                <button type="button" class="tab" data-status="submitted">Submitted</button>
+                <button type="button" class="tab" data-status="graded">Graded</button>
+                <button type="button" class="tab" data-status="overdue">Overdue</button>
+            </div>
+            <div class="stack" id="assignmentList">
+                <p class="empty-state">Loading assignments…</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="schedule" class="portal-section">
+        <div class="section-container">
+            <div class="section-heading">
+                <div>
+                    <h2><i class="fas fa-calendar-alt"></i> Schedule</h2>
+                    <p class="section-intro left">Classes, labs and deadlines for the next fortnight.</p>
+                </div>
+                <div class="section-tools">
+                    <button type="button" class="ghost-btn" id="schedulePrev">← Previous</button>
+                    <span id="scheduleRange" class="badge muted"></span>
+                    <button type="button" class="ghost-btn" id="scheduleNext">Next →</button>
+                    <button type="button" class="primary-btn" id="addEventBtn" hidden>
+                        <i class="fas fa-plus"></i> Add event
+                    </button>
+                </div>
+            </div>
+            <div class="stack" id="scheduleGrid">
+                <p class="empty-state">Loading your timetable…</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="grades" class="portal-section">
+        <div class="section-container">
+            <div class="section-heading">
+                <div>
+                    <h2><i class="fas fa-chart-line"></i> Grades</h2>
+                    <p class="section-intro left" id="gradesIntro">Your transcript, GPA and grading scale.</p>
+                </div>
+            </div>
+            <div class="summary-strip" id="gradeSummary"></div>
+            <div class="table-wrap">
+                <table class="data-table" id="transcriptTable"></table>
+            </div>
+            <div class="scale-row" id="gradeScale"></div>
+        </div>
+    </section>
+
+    <section id="messages" class="portal-section">
+        <div class="section-container">
+            <div class="section-heading">
+                <div>
+                    <h2><i class="fas fa-envelope-open-text"></i> Messages</h2>
+                    <p class="section-intro left">Talk to your instructors and classmates.</p>
+                </div>
+                <div class="section-tools">
+                    <button type="button" class="primary-btn" data-action="compose">
+                        <i class="fas fa-pen"></i> Compose
+                    </button>
+                </div>
+            </div>
+            <div class="message-layout">
+                <div class="message-panel">
+                    <div class="tab-row" id="messageTabs">
+                        <button type="button" class="tab active" data-box="inbox">Inbox</button>
+                        <button type="button" class="tab" data-box="sent">Sent</button>
+                    </div>
+                    <div class="message-list" id="messageList">
+                        <p class="empty-state">Loading messages…</p>
+                    </div>
+                </div>
+                <div class="thread-panel" id="threadPane">
+                    <p class="empty-state">Select a conversation to read it.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACADEMICS SECTION -->
+    <section id="academics" class="portal-section">
+        <div class="section-container">
+            <h2><i class="fas fa-graduation-cap"></i> Academics</h2>
+            <p class="section-intro">Discover our comprehensive academic programs designed to prepare you for success</p>
+            
+            <div class="academic-grid">
+                <div class="academic-card">
+                    <div class="academic-icon">
+                        <i class="fas fa-bachelor-cap"></i>
+                    </div>
+                    <h3>Undergraduate Programs</h3>
+                    <p>Bachelor's degrees in Engineering, Science, Business, Arts, and more. 4-year comprehensive programs.</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> 25+ Degree Programs</li>
+                        <li><i class="fas fa-check"></i> Industry Internships</li>
+                        <li><i class="fas fa-check"></i> Research Opportunities</li>
+                    </ul>
+                    <button class="explore-btn">Explore Programs</button>
+                </div>
+                
+                <div class="academic-card">
+                    <div class="academic-icon">
+                        <i class="fas fa-master-cap"></i>
+                    </div>
+                    <h3>Graduate Programs</h3>
+                    <p>Master's and Doctoral degrees for advanced specialization and research careers.</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Master's Degrees</li>
+                        <li><i class="fas fa-check"></i> PhD Programs</li>
+                        <li><i class="fas fa-check"></i> Research Fellowships</li>
+                    </ul>
+                    <button class="explore-btn">Explore Programs</button>
+                </div>
+                
+                <div class="academic-card">
+                    <div class="academic-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>Professional Certificates</h3>
+                    <p>Short-term certification programs to enhance your skills and career prospects.</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> 6-12 Month Programs</li>
+                        <li><i class="fas fa-check"></i> Industry Recognized</li>
+                        <li><i class="fas fa-check"></i> Flexible Schedule</li>
+                    </ul>
+                    <button class="explore-btn">View Certificates</button>
+                </div>
+            </div>
+            
+            <div class="academic-stats">
+                <div class="stat-item">
+                    <h4>50+</h4>
+                    <p>Academic Programs</p>
+                </div>
+                <div class="stat-item">
+                    <h4>200+</h4>
+                    <p>Faculty Members</p>
+                </div>
+                <div class="stat-item">
+                    <h4>95%</h4>
+                    <p>Employment Rate</p>
+                </div>
+                <div class="stat-item">
+                    <h4>15:1</h4>
+                    <p>Student-Faculty Ratio</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAMPUSES SECTION -->
+    <section id="campuses" class="portal-section">
+        <div class="section-container">
+            <h2><i class="fas fa-building"></i> Our Campuses</h2>
+            <p class="section-intro">State-of-the-art facilities across multiple locations</p>
+            
+            <div class="campuses-grid">
+                <div class="campus-card featured">
+                    <div class="campus-image">
+                        <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=600" alt="Main Campus">
+                        <span class="campus-badge">Main Campus</span>
+                    </div>
+                    <div class="campus-info">
+                        <h3>MTU Main Campus</h3>
+                        <p class="campus-location"><i class="fas fa-map-marker-alt"></i> 123 University Avenue, Kampala</p>
+                        <p>Our flagship campus featuring modern lecture halls, research labs, library, and student center.</p>
+                        <div class="campus-features">
+                            <span><i class="fas fa-wifi"></i> WiFi</span>
+                            <span><i class="fas fa-car"></i> Parking</span>
+                            <span><i class="fas fa-utensils"></i> Cafeteria</span>
+                            <span><i class="fas fa-dumbbell"></i> Gym</span>
+                        </div>
+                        <button class="campus-btn">View Campus</button>
+                    </div>
+                </div>
+                
+                <div class="campus-card">
+                    <div class="campus-image">
+                        <img src="https://images.unsplash.com/photo-1592287773752-901e5dead1?w=600" alt="Engineering Campus">
+                        <span class="campus-badge">Engineering</span>
+                    </div>
+                    <div class="campus-info">
+                        <h3>Engineering Campus</h3>
+                        <p class="campus-location"><i class="fas fa-map-marker-alt"></i> 456 Tech Park Road</p>
+                        <p>Specialized campus for engineering and technology programs with advanced laboratories.</p>
+                        <button class="campus-btn">View Campus</button>
+                    </div>
+                </div>
+                
+                <div class="campus-card">
+                    <div class="campus-image">
+                        <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=600" alt="Business Campus">
+                        <span class="campus-badge">Business</span>
+                    </div>
+                    <div class="campus-info">
+                        <h3>Business School</h3>
+                        <p class="campus-location"><i class="fas fa-map-marker-alt"></i> 789 Business District</p>
+                        <p>Modern business school with case study rooms and entrepreneurship center.</p>
+                        <button class="campus-btn">View Campus</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFFICES SECTION -->
+    <section id="offices" class="portal-section">
+        <div class="section-container">
+            <h2><i class="fas fa-briefcase"></i> Administrative Offices</h2>
+            <p class="section-intro">Key offices to support your academic journey</p>
+            
+            <div class="offices-grid">
+                <div class="office-card">
+                    <div class="office-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Admissions Office</h3>
+                    <p>Application processing, enrollment, and admission inquiries.</p>
+                    <div class="office-contact">
+                        <p><i class="fas fa-phone"></i> +256 700 000 001</p>
+                        <p><i class="fas fa-envelope"></i> admissions@mtu.edu</p>
+                    </div>
+                    <span class="office-hours"><i class="fas fa-clock"></i> Mon-Fri: 8:00 AM - 5:00 PM</span>
+                </div>
+                
+                <div class="office-card">
+                    <div class="office-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h3>Finance Office</h3>
+                    <p>Tuition fees, scholarships, financial aid, and payment processing.</p>
+                    <div class="office-contact">
+                        <p><i class="fas fa-phone"></i> +256 700 000 002</p>
+                        <p><i class="fas fa-envelope"></i> finance@mtu.edu</p>
+                    </div>
+                    <span class="office-hours"><i class="fas fa-clock"></i> Mon-Fri: 8:00 AM - 4:00 PM</span>
+                </div>
+                
+                <div class="office-card">
+                    <div class="office-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Student Affairs</h3>
+                    <p>Student welfare, counseling, clubs, and extracurricular activities.</p>
+                    <div class="office-contact">
+                        <p><i class="fas fa-phone"></i> +256 700 000 003</p>
+                        <p><i class="fas fa-envelope"></i> studentaffairs@mtu.edu</p>
+                    </div>
+                    <span class="office-hours"><i class="fas fa-clock"></i> Mon-Fri: 8:00 AM - 6:00 PM</span>
+                </div>
+                
+                <div class="office-card">
+                    <div class="office-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Career Services</h3>
+                    <p>Job placement, internships, resume building, and career counseling.</p>
+                    <div class="office-contact">
+                        <p><i class="fas fa-phone"></i> +256 700 000 004</p>
+                        <p><i class="fas fa-envelope"></i> careers@mtu.edu</p>
+                    </div>
+                    <span class="office-hours"><i class="fas fa-clock"></i> Mon-Fri: 9:00 AM - 5:00 PM</span>
+                </div>
+                
+                <div class="office-card">
+                    <div class="office-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>International Office</h3>
+                    <p>Support for international students, visas, and exchange programs.</p>
+                    <div class="office-contact">
+                        <p><i class="fas fa-phone"></i> +256 700 000 005</p>
+                        <p><i class="fas fa-envelope"></i> international@mtu.edu</p>
+                    </div>
+                    <span class="office-hours"><i class="fas fa-clock"></i> Mon-Fri: 8:00 AM - 5:00 PM</span>
+                </div>
+                
+                <div class="office-card">
+                    <div class="office-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Security Office</h3>
+                    <p>Campus safety, security concerns, and emergency response.</p>
+                    <div class="office-contact">
+                        <p><i class="fas fa-phone"></i> +256 700 000 006</p>
+                        <p><i class="fas fa-envelope"></i> security@mtu.edu</p>
+                    </div>
+                    <span class="office-hours"><i class="fas fa-clock"></i> 24/7 Available</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESEARCH SECTION -->
+    <section id="research" class="portal-section">
+        <div class="section-container">
+            <h2><i class="fas fa-flask"></i> Research & Innovation</h2>
+            <p class="section-intro">Pushing boundaries through groundbreaking research</p>
+            
+            <div class="research-highlight">
+                <div class="research-image">
+                    <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800" alt="Research Lab">
+                </div>
+                <div class="research-content">
+                    <h3>Center for Innovation</h3>
+                    <p>Our research centers focus on solving real-world problems through cutting-edge technology and interdisciplinary collaboration.</p>
+                    <div class="research-stats">
+                        <div>
+                            <h4>100+</h4>
+                            <p>Research Projects</p>
+                        </div>
+                        <div>
+                            <h4>50+</h4>
+                            <p>Publications/Year</p>
+                        </div>
+                        <div>
+                            <h4>20</h4>
+                            <p>Research Centers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="research-areas">
+                <h3>Research Focus Areas</h3>
+                <div class="areas-grid">
+                    <div class="area-card">
+                        <i class="fas fa-microchip"></i>
+                        <h4>Technology & AI</h4>
+                        <p>Artificial Intelligence, Machine Learning, Cybersecurity</p>
+                    </div>
+                    <div class="area-card">
+                        <i class="fas fa-leaf"></i>
+                        <h4>Environment</h4>
+                        <p>Climate Change, Renewable Energy, Sustainability</p>
+                    </div>
+                    <div class="area-card">
+                        <i class="fas fa-heartbeat"></i>
+                        <h4>Health Sciences</h4>
+                        <p>Medical Research, Public Health, Biotechnology</p>
+                    </div>
+                    <div class="area-card">
+                        <i class="fas fa-industry"></i>
+                        <h4>Engineering</h4>
+                        <p>Infrastructure, Manufacturing, Robotics</p>
+                    </div>
+                    <div class="area-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>Business & Economics</h4>
+                        <p>Economic Development, Finance, Entrepreneurship</p>
+                    </div>
+                    <div class="area-card">
+                        <i class="fas fa-book"></i>
+                        <h4>Social Sciences</h4>
+                        <p>Education, Psychology, Sociology, Policy</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="portal-section">
+        <div class="section-container">
+            <h2><i class="fas fa-concierge-bell"></i> Student Services</h2>
+            <p class="section-intro">Comprehensive support services for student success</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3>IT Support</h3>
+                    <p>Technical assistance, software support, and hardware repair services.</p>
+                    <a href="#" class="service-link">Get Help <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <h3>Library Services</h3>
+                    <p>Research assistance, book lending, study spaces, and digital resources.</p>
+                    <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Health Center</h3>
+                    <p>Medical services, counseling, and mental health support.</p>
+                    <a href="#" class="service-link">Book Appointment <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bus"></i>
+                    </div>
+                    <h3>Transportation</h3>
+                    <p>Shuttle services, parking permits, and transportation assistance.</p>
+                    <a href="#" class="service-link">View Routes <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Housing</h3>
+                    <p>On-campus accommodation, housing assistance, and dormitory management.</p>
+                    <a href="#" class="service-link">View Options <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Dining</h3>
+                    <p>Campus dining halls, cafes, and meal plan management.</p>
+                    <a href="#" class="service-link">View Menu <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <h3>Childcare</h3>
+                    <p>Childcare center for students with families.</p>
+                    <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-wheelchair"></i>
+                    </div>
+                    <h3>Accessibility</h3>
+                    <p>Support services for students with disabilities.</p>
+                    <a href="#" class="service-link">Get Support <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STUDENT LIFE SECTION -->
+    <section id="student-life" class="portal-section">
+        <div class="section-container">
+            <h2><i class="fas fa-users"></i> Student Life</h2>
+            <p class="section-intro">Experience vibrant campus life beyond academics</p>
+            
+            <div class="life-categories">
+                <div class="life-card">
+                    <div class="life-image">
+                        <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=500" alt="Clubs">
+                    </div>
+                    <div class="life-content">
+                        <h3><i class="fas fa-users"></i> Clubs & Organizations</h3>
+                        <p>Join 100+ student clubs including academic, cultural, arts, and special interest groups.</p>
+                        <ul>
+                            <li>Academic Societies</li>
+                            <li>Cultural Clubs</li>
+                            <li>Sports Teams</li>
+                            <li>Volunteer Groups</li>
+                        </ul>
+                        <button class="life-btn">Browse Clubs</button>
+                    </div>
+                </div>
+                
+                <div class="life-card">
+                    <div class="life-image">
+                        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=500" alt="Sports">
+                    </div>
+                    <div class="life-content">
+                        <h3><i class="fas fa-running"></i> Athletics & Sports</h3>
+                        <p>State-of-the-art sports facilities and competitive athletic programs.</p>
+                        <ul>
+                            <li>Gym & Fitness Center</li>
+                            <li>Swimming Pool</li>
+                            <li>Sports Fields</li>
+                            <li>Intramural Leagues</li>
+                        </ul>
+                        <button class="life-btn">View Facilities</button>
+                    </div>
+                </div>
+                
+                <div class="life-card">
+                    <div class="life-image">
+                        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=500" alt="Events">
+                    </div>
+                    <div class="life-content">
+                        <h3><i class="fas fa-calendar-alt"></i> Events & Activities</h3>
+                        <p>Year-round events including cultural festivals, concerts, and career fairs.</p>
+                        <ul>
+                            <li>Welcome Week</li>
+                            <li>Cultural Festivals</li>
+                            <li>Career Fairs</li>
+                            <li>Alumni Events</li>
+                        </ul>
+                        <button class="life-btn">View Calendar</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonials">
+                <h3>Student Testimonials</h3>
+                <div class="testimonial-slider">
+                    <div class="testimonial">
+                        <p>"MTU has transformed my life. The supportive community and excellent facilities helped me grow both academically and personally."</p>
+                        <div class="testimonial-author">
+                            <strong>Sarah Johnson</strong>
+                            <span>Computer Science, Class of 2026</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWS SECTION -->
+    <section id="news" class="portal-section">
+        <div class="section-container">
+            <h2><i class="fas fa-newspaper"></i> Latest News</h2>
+            <p class="section-intro">Stay updated with campus news and announcements</p>
+            
+            <div class="news-grid">
+                <div class="news-card featured">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600" alt="News">
+                        <span class="news-category">Announcement</span>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date"><i class="fas fa-calendar"></i> May 4, 2026</span>
+                        <h3>MTU Ranked Top 10 in National University Rankings</h3>
+                        <p>Our university has achieved a remarkable milestone by securing a position in the top 10 national rankings for engineering and technology programs...</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=400" alt="News">
+                        <span class="news-category">Event</span>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date"><i class="fas fa-calendar"></i> May 3, 2026</span>
+                        <h3>Annual Career Fair 2026 - Register Now</h3>
+                        <p>Over 50 companies will be recruiting on campus next week...</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=400" alt="News">
+                        <span class="news-category">Research</span>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date"><i class="fas fa-calendar"></i> May 2, 2026</span>
+                        <h3>Breakthrough in Renewable Energy Research</h3>
+                        <p>Engineering faculty publish groundbreaking findings...</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1427504748664-268e5e0de6b3?w=400" alt="News">
+                        <span class="news-category">Student Life</span>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date"><i class="fas fa-calendar"></i> May 1, 2026</span>
+                        <h3>New Student Center Opening This Fall</h3>
+                        <p>Modern facility will include dining, recreation, and study spaces...</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="news-archive">
+                <a href="#" class="view-archive-btn">View All News <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTS SECTION -->
+    <section id="contacts" class="portal-section">
+        <div class="section-container">
+            <h2><i class="fas fa-address-book"></i> Contact Us</h2>
+            <p class="section-intro">Get in touch with us - we're here to help</p>
+            
+            <div class="contacts-grid">
+                <div class="contact-info-card">
+                    <h3>General Inquiries</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Address</strong>
+                            <p>123 University Avenue<br>Kampala, Uganda</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Phone</strong>
+                            <p>+256 700 000 000<br>+256 701 000 000</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>Email</strong>
+                            <p>info@mtu.edu<br>support@mtu.edu</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Office Hours</strong>
+                            <p>Monday - Friday: 8:00 AM - 6:00 PM<br>Saturday: 9:00 AM - 1:00 PM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <h4>Follow Us</h4>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                            <a href="https://t.me/mtueduet" class="social-icon" target="_blank"><i class="fab fa-telegram-plane"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form-card">
+                    <h3>Send Us a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactName">Your Name</label>
+                                <input type="text" id="contactName" required placeholder="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail">Your Email</label>
+                                <input type="email" id="contactEmail" required placeholder="john@example.com">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactSubject">Subject</label>
+                            <select id="contactSubject" required>
+                                <option value="">Select a topic</option>
+                                <option value="admissions">Admissions</option>
+                                <option value="programs">Academic Programs</option>
+                                <option value="support">Student Support</option>
+                                <option value="general">General Inquiry</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Message</label>
+                            <textarea id="contactMessage" rows="5" required placeholder="How can we help you?"></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="map-card">
+                    <h3>Find Us</h3>
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <p>Interactive Map</p>
+                        <p class="map-note">Main Campus Location</p>
+                    </div>
+                    <a href="#campus-map" class="view-map-btn">
+                        <i class="fas fa-location-arrow"></i> View Full Campus Map </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Authentication gate -->
+    <div class="login-gate" id="loginGate" hidden>
+        <form class="login-card" id="portalLoginForm">
+            <div class="login-brand"><img src="images/mtu-logo.png" alt="MTU logo"> EduConnect</div>
+            <h2>Sign in</h2>
+            <p class="login-sub">Use the EduConnect account issued by MTU.</p>
+            <div class="form-alert" id="portalLoginAlert" hidden></div>
+            <label class="field">
+                <span>Email</span>
+                <input type="email" name="email" required autocomplete="username" placeholder="you@mtu.edu">
+            </label>
+            <label class="field">
+                <span>Password</span>
+                <input type="password" name="password" required autocomplete="current-password" placeholder="Your password">
+            </label>
+            <button type="submit" class="submit-btn" id="portalLoginBtn">
+                <i class="fas fa-arrow-right-to-bracket"></i> Sign in
+            </button>
+            <div class="login-links">
+                <a href="index-portal.html">← Other portals</a>
+                <a href="index.html">MTU SIMS</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Shared modal shell -->
+    <div class="portal-modal" id="portalModal" hidden>
+        <div class="portal-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <header>
+                <h3 id="modalTitle">EduConnect</h3>
+                <button type="button" class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+            </header>
+            <div class="portal-modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+    <script src="edu-portal.js"></script>
+</body>
+</html>

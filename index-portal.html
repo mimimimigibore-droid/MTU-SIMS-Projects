@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTU Projects - Portal Selection</title>
+    <link rel="icon" type="image/png" href="images/mtu-logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .page-logo {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: #fff;
+            padding: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+        }
+
+        .portals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .portal-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+        }
+
+        .portal-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .portal-icon.blue {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .portal-icon.green {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+        }
+
+        .portal-card h2 {
+            color: #2d3436;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .portal-card p {
+            color: #636e72;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .features-list {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .features-list li {
+            padding: 0.5rem 0;
+            color: #636e72;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .features-list li i {
+            color: #00b894;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(17, 153, 142, 0.4);
+        }
+
+        footer {
+            margin-top: 3rem;
+            color: rgba(255,255,255,0.8);
+        }
+
+        footer a {
+            color: white;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .portals-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="images/mtu-logo.png" alt="MTU logo" class="page-logo">
+        <h1>MTU-SIMS</h1>
+        <p class="subtitle">Choose your portal to get started</p>
+        
+        <div class="portals-grid">
+            <!-- MTU-SIMS Portal -->
+            <a href="index.html" class="portal-card">
+                <div class="portal-icon blue">
+                    <i class="fas fa-university"></i>
+                </div>
+                <h2>MTU-SIMS</h2>
+                <p>Student Information Management System with campus map, dormitories, library, and registration.</p>
+                <ul class="features-list">
+                    <li><i class="fas fa-check"></i> Campus Map & Gallery</li>
+                    <li><i class="fas fa-check"></i> Dormitory Booking</li>
+                    <li><i class="fas fa-check"></i> Course Registration</li>
+                    <li><i class="fas fa-check"></i> Library System</li>
+                    <li><i class="fas fa-check"></i> Dashboard & Login</li>
+                </ul>
+                <span class="btn btn-primary">Enter MTU-SIMS <i class="fas fa-arrow-right"></i></span>
+            </a>
+
+            <!-- EduConnect Portal -->
+            <a href="edu-portal.html" class="portal-card">
+                <div class="portal-icon green">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h2>EduConnect Portal</h2>
+                <p>Modern student learning portal with courses, assignments, schedule, and grades tracking.</p>
+                <ul class="features-list">
+                    <li><i class="fas fa-check"></i> Course Management</li>
+                    <li><i class="fas fa-check"></i> Assignment Tracking</li>
+                    <li><i class="fas fa-check"></i> Daily Schedule</li>
+                    <li><i class="fas fa-check"></i> Grade Monitoring</li>
+                    <li><i class="fas fa-check"></i> Study Groups</li>
+                </ul>
+                <span class="btn btn-success">Enter EduConnect <i class="fas fa-arrow-right"></i></span>
+            </a>
+        </div>
+
+        <footer>
+            <p>For Telegram: <a href="https://t.me/mtueduet" target="_blank">@mtueduet</a></p>
+            <p>&copy; 2026 MTU Projects. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html> 
